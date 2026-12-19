@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>Inner Life — Dusk Tea</title>
+<meta name="claude:search" content="A bilingual Thai and English waitlist landing page for Dusk Tea, a reed diffuser by Inner Life that is not yet in stock. Visitors read about the scent, its fragrance notes, what is in the box and gifting, then join the waitlist through LINE or email. Warm cream and cocoa brown design with serif headings, product photos and ink-wash mountain dividers, like a boutique fragrance brand page.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Dusk Tea reed diffuser by Inner Life. ชาขาว ดอกหอมหมื่นลี้ และไม้ฮิโนกิ ลงชื่อรอรับล็อตแรก">
+<meta name="theme-color" content="#F7EEDF">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=Noto+Sans+Thai:wght@400;500;600&family=Noto+Serif+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --cocoa:#3B2A22; --terra:#C4501A; --terra-d:#A9410F; --cream:#F7EEDF; --amber:#E9C9A0;
+  --paper:#FBF5EA; --muted:#6E5A4D; --line:#E3D3BC;
+  --serif:"Cormorant Garamond","Noto Serif Thai",Georgia,serif;
+  --sans:"Inter","Noto Sans Thai",system-ui,sans-serif;
+  --shadow:0 18px 40px -24px rgba(59,42,34,.45);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--cocoa);font:16px/1.6 var(--sans);overflow-x:clip}
+html[lang=th] body{line-height:1.75}
+img{max-width:100%;display:block}
+h2,p{text-wrap:pretty}h2{text-wrap:balance}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;margin:0;color:var(--cocoa)}
+html[lang=th] h2,html[lang=th] h3{line-height:1.35;font-weight:500}
+p{margin:0}
+a{color:inherit}
+button,input{font:inherit}
+:focus-visible{outline:2px solid var(--terra);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:max(20px,env(safe-area-inset-left,0px))}
+.band{padding-block:clamp(56px,9vw,112px)}
+.cap{font-family:var(--sans);font-size:13px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+html[lang=th] .cap{letter-spacing:.04em;text-transform:none;font-size:14px}
+.preview{font-size:13px;color:var(--muted);opacity:.85}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border:0;border-radius:999px;background:var(--terra);color:#FFF8EF;font-weight:600;font-size:16px;text-decoration:none;cursor:pointer;box-shadow:0 10px 24px -12px rgba(196,80,26,.7);transition:background .2s,transform .2s}
+.btn:hover{background:var(--terra-d)}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;color:var(--cocoa);box-shadow:inset 0 0 0 1.5px var(--cocoa)}
+.btn.ghost:hover{background:var(--cocoa);color:var(--cream)}
+
+/* Header */
+header{position:sticky;top:0;z-index:20;background:rgba(247,238,223,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand svg{width:22px;height:22px}
+.word{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;letter-spacing:.28em;font-size:15px;color:var(--cocoa)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--paper)}
+.lang button{min-width:44px;min-height:36px;border:0;border-radius:999px;background:none;color:var(--muted);font-size:13px;font-weight:600;letter-spacing:.08em;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--cocoa);color:var(--cream)}
+
+/* Hero */
+.hero{padding-block:14px 32px}
+.hero .wrap{display:grid;gap:18px}
+.hero figure{margin:0;position:relative}
+.hero figure img{width:100%;height:min(44svh,380px);object-fit:cover;object-position:50% 40%;border-radius:18px;box-shadow:var(--shadow)}
+.hero figcaption{position:absolute;left:12px;bottom:10px;background:rgba(247,238,223,.85);padding:2px 10px;border-radius:999px}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--cocoa);background:var(--amber);padding:4px 12px;border-radius:999px}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--terra)}
+.hero h1{font-size:clamp(52px,13vw,96px);margin-top:10px;letter-spacing:-.01em}
+.tag{font-family:var(--serif);font-style:italic;font-size:clamp(21px,5.4vw,30px);line-height:1.25;margin-top:4px}
+html[lang=th] .tag{font-style:normal}
+.hero .cap{margin-top:8px}
+.buy{display:flex;align-items:center;gap:16px;margin-top:18px;flex-wrap:wrap}
+.price{font-family:var(--serif);font-size:34px;font-weight:600;line-height:1}
+.price small{display:block;font-family:var(--sans);font-size:13px;font-weight:500;color:var(--muted);margin-bottom:4px}
+.buy .btn{flex:1 1 200px}
+.perk{margin-top:10px;font-size:14px;color:var(--muted)}
+.perk b{color:var(--terra);font-weight:600}
+@media(min-width:860px){
+  .hero{padding-block:48px 72px}
+  .hero .wrap{grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
+  .hero figure img{height:auto;aspect-ratio:1060/1150;max-height:640px}
+  .buy .btn{flex:0 0 auto}
+}
+
+/* Mountain divider */
+.mtn{display:block;width:100%;height:clamp(54px,9vw,110px);color:var(--cocoa)}
+
+/* Moment */
+.moment{position:relative;min-height:min(92svh,720px);display:flex;align-items:flex-end;background:var(--cocoa);color:var(--cream);overflow:hidden}
+.moment img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+.moment::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(59,42,34,0) 30%,rgba(59,42,34,.6) 58%,rgba(43,30,24,.94) 100%)}
+.moment .wrap{position:relative;z-index:1;padding-block:48px;width:100%}
+.moment h2{color:var(--cream);font-size:clamp(38px,8vw,64px)}
+.moment p{margin-top:16px;max-width:34em;font-size:17px;color:#F3E6D3}
+.moment .preview{color:#E9D8C0;margin-top:22px}
+
+/* Notes */
+.notes h2,.box h2,.gift h2,.faq h2{font-size:clamp(36px,7vw,56px)}
+.intro{margin-top:12px;color:var(--muted);max-width:36em}
+.cards{display:grid;gap:14px;margin-top:32px}
+@media(min-width:760px){.cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px;display:grid;grid-template-columns:56px 1fr;gap:4px 16px;align-items:start;box-shadow:0 10px 30px -26px rgba(59,42,34,.5)}
+.card svg{grid-row:span 3;width:56px;height:56px;color:var(--cocoa)}
+.card h3{font-size:30px}
+.card p{color:var(--muted);font-size:15px}
+@media(min-width:760px){.card{grid-template-columns:1fr;padding:28px}.card svg{grid-row:auto;margin-bottom:14px}}
+.flow{display:flex;align-items:center;gap:10px;margin-top:20px;font-size:13px;color:var(--muted)}
+.flow i{flex:1;height:1px;background:linear-gradient(90deg,var(--amber),var(--cocoa))}
+
+/* Box */
+.box{background:var(--cocoa);color:var(--cream)}
+.box h2{color:var(--cream)}
+.box .cap{color:var(--amber)}
+.boxgrid{display:grid;gap:36px;margin-top:28px}
+@media(min-width:860px){.boxgrid{grid-template-columns:1fr 1fr;gap:64px;align-items:center}}
+.facts{display:grid;gap:0;border-top:1px solid rgba(233,201,160,.25)}
+.facts div{display:flex;align-items:baseline;gap:18px;padding:18px 0;border-bottom:1px solid rgba(233,201,160,.25)}
+.facts strong{font-family:var(--serif);font-weight:500;font-size:48px;line-height:1;color:var(--cream);min-width:3.2em}
+.facts small{font-size:.45em}
+.facts span{color:#EADBC6}
+.tip{background:rgba(247,238,223,.06);border:1px solid rgba(233,201,160,.22);border-radius:18px;padding:22px}
+.tip p{color:#F1E3CF;font-size:17px}
+.jars{display:flex;gap:28px;justify-content:center;margin-top:18px}
+.jars figure{margin:0;text-align:center;font-size:13px;color:var(--amber)}
+.jars svg{width:92px;height:120px}
+
+/* Gift */
+.giftgrid{display:grid;gap:30px}
+@media(min-width:860px){.giftgrid{grid-template-columns:.8fr 1.2fr;gap:64px;align-items:center}}
+.giftimg{margin:0 auto;background:linear-gradient(160deg,var(--amber),#F2DDBF);border-radius:22px;padding:22px 22px 10px;box-shadow:var(--shadow);max-width:420px}
+.giftimg img{border-radius:12px;width:100%;height:min(380px,52svh);object-fit:cover;object-position:50% 25%}
+@media(min-width:860px){.giftimg img{height:auto;max-height:520px}}
+.giftimg figcaption{padding-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chips span{border:1px solid var(--cocoa);border-radius:999px;padding:6px 14px;font-size:14px}
+.gift .btn{margin-top:26px}
+
+/* FAQ */
+.faq{background:var(--paper);border-top:1px solid var(--line)}
+.faq .wrap{max-width:780px}
+.qa{margin-top:24px;border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;padding:14px 0;cursor:pointer;font-family:var(--serif);font-size:23px;font-weight:500;line-height:1.3}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:12px;height:12px;border-right:1.5px solid var(--cocoa);border-bottom:1.5px solid var(--cocoa);transform:rotate(45deg) translateY(-3px);transition:transform .25s}
+details[open] summary::after{transform:rotate(-135deg) translateY(-3px)}
+details p{padding:0 0 20px;color:var(--muted);max-width:40em}
+
+/* Waitlist */
+.wait{background:var(--cocoa);color:var(--cream);text-align:center}
+.wait .wrap{max-width:620px}
+.wait h2{color:var(--cream);font-size:clamp(36px,7vw,54px)}
+.sun{width:44px;height:44px;margin:0 auto 18px;color:var(--amber)}
+.reward{margin:28px auto 0;display:grid;gap:4px;padding:24px;border-radius:20px;background:rgba(247,238,223,.07);border:1px solid rgba(233,201,160,.25)}
+.reward strong{font-family:var(--serif);font-size:72px;font-weight:500;line-height:1;color:var(--amber)}
+.reward span{color:#F1E3CF}
+.reward em{font-style:normal;font-size:14px;color:var(--amber)}
+.line{width:100%;margin-top:26px;font-size:17px}
+.line b{background:#FFF8EF;color:var(--terra);font-size:11px;font-weight:700;letter-spacing:.04em;border-radius:6px;padding:3px 6px}
+.or{display:flex;align-items:center;gap:14px;margin:24px 0 14px;font-size:14px;color:var(--amber)}
+.or::before,.or::after{content:"";flex:1;height:1px;background:rgba(233,201,160,.3)}
+form{display:flex;gap:10px;flex-wrap:wrap}
+form input[type=email]{flex:1 1 220px;min-height:52px;padding:0 20px;border-radius:999px;border:1.5px solid rgba(233,201,160,.5);background:rgba(247,238,223,.08);color:var(--cream);font-size:16px}
+form input::placeholder{color:#CDB89E}
+form input:focus{outline:none;border-color:var(--amber);background:rgba(247,238,223,.14)}
+form .btn{flex:1 1 140px;background:var(--cream);color:var(--cocoa);box-shadow:none}
+form .btn:hover{background:var(--amber)}
+form .btn[disabled]{opacity:.6;cursor:wait}
+.hp{position:absolute;left:-9999px}
+.msg{min-height:1.6em;margin-top:14px;font-size:15px}
+.msg.ok{color:var(--amber)}
+.msg.err{color:#FFB79A}
+.done form,.done .or{display:none}
+.wait .fine{margin-top:18px;font-size:13px;color:#CDB89E}
+
+/* Footer */
+footer{padding-block:40px calc(40px + env(safe-area-inset-bottom,0px));text-align:center;font-size:14px;color:var(--muted)}
+footer svg{width:30px;height:30px}
+footer .word{display:block;margin-top:8px}
+.social{display:flex;justify-content:center;gap:10px;margin:18px 0}
+.social a{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--cocoa)}
+.social a:hover{border-color:var(--cocoa)}
+footer p+p{margin-top:6px}
+
+/* Sticky mobile CTA */
+.dock{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;align-items:center;gap:12px;padding:8px 8px 8px 18px;border-radius:999px;background:rgba(59,42,34,.96);color:var(--cream);border:1px solid rgba(233,201,160,.35);box-shadow:0 14px 34px -14px rgba(0,0,0,.5);transform:translateY(140%);transition:transform .35s ease}
+.dock.on{transform:none}
+.dock .p{font-family:var(--serif);font-size:24px;font-weight:600}
+.dock .btn{margin-left:auto;min-height:46px;padding:0 20px;font-size:15px}
+@media(min-width:860px){.dock{display:none}}
+
+/* Fade in */
+.js .fade{opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform .9s ease}
+.js .fade.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .fade{opacity:1;transform:none;transition:none}
+  .dock,.btn,summary::after{transition:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="790 28 416 412">
+    <path d="M814 435V230a184 184 0 0 1 368 0v205M871 435V255a127 127 0 0 1 254 0v180" fill="none" stroke="currentColor" stroke-width="13"/>
+    <circle cx="998" cy="270" r="56" fill="#C4501A"/>
+  </symbol>
+  <symbol id="mountains" viewBox="0 0 1200 120" preserveAspectRatio="none">
+    <path d="M0 120V86c60-8 110-30 170-34 50-3 80 18 130 14 70-6 110-46 180-48 60-2 90 30 150 30 70 0 120-40 190-42 60-2 110 26 170 30 80 4 140-16 210-20v84z" fill="currentColor" opacity=".07"/>
+    <path d="M0 120v-20c80-4 120-26 190-26 60 0 100 22 170 22 80 0 120-34 200-34 70 0 110 30 180 30 80 0 130-22 210-22 90 0 160 20 250 24v26z" fill="currentColor" opacity=".1"/>
+    <path d="M0 104c90-2 130-22 200-24s110 20 180 20 130-30 210-30 120 26 190 26 130-18 210-18 140 14 210 16" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".45" vector-effect="non-scaling-stroke"/>
+    <circle cx="1010" cy="30" r="9" fill="#C4501A" opacity=".85"/>
+  </symbol>
+  <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</svg>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Inner Life">
+      <svg aria-hidden="true"><use href="#logo"/></svg><span class="word">INNER LIFE</span>
+    </a>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" id="lang-th" data-lang="th" aria-pressed="true">TH</button>
+      <button type="button" id="lang-en" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- 1. Hero -->
+  <section class="hero">
+    <div class="wrap">
+      <figure>
+        <img src="images/hero.webp" width="1060" height="1150" alt="Dusk Tea reed diffuser in smoked amber glass beside its brown gift box" fetchpriority="high">
+        <figcaption class="preview" data-i="preview">ภาพตัวอย่างสินค้า</figcaption>
+      </figure>
+      <div>
+        <span class="badge"><i></i><span data-i="soon">ล็อตแรก · เร็ว ๆ นี้</span></span>
+        <h1>Dusk Tea</h1>
+        <p class="tag" data-i="tagline">ความสงบแรก เมื่อกลับถึงบ้าน</p>
+        <p class="cap" data-i="kind">ก้านไม้หอมกระจายกลิ่น · 100 mL</p>
+        <div class="buy">
+          <p class="price"><small data-i="priceLabel">ราคา</small><span data-c="price"></span></p>
+          <a class="btn" href="#waitlist" data-join="hero" data-i="cta">ลงชื่อรอรับล็อตแรก</a>
+        </div>
+        <p class="perk" data-i="perk">คนในลิสต์รับ <b>ส่วนลด 15%</b> และได้ซื้อก่อนใคร</p>
+      </div>
+    </div>
+  </section>
+
+  <svg class="mtn" aria-hidden="true"><use href="#mountains"/></svg>
+
+  <!-- 2. The moment -->
+  <section class="moment">
+    <img src="images/lifestyle.webp" width="1054" height="606" alt="" loading="lazy">
+    <div class="wrap fade">
+      <h2 data-i="momentH">ตอนเย็น ที่บ้าน</h2>
+      <p data-i="momentP">ไขประตู วางกุญแจ ถอดรองเท้า แสงเย็นยังค้างอยู่บนผนัง กลิ่นชาอ่อน ๆ ค่อย ๆ ลอยมาเต็มห้อง จนห้องเล็ก ๆ ของเรารู้สึกสงบและอบอุ่น เหมือนได้พักในโรงแรมบูติกที่ชอบ</p>
+      <p class="preview" data-i="preview">ภาพตัวอย่างสินค้า</p>
+    </div>
+  </section>
+
+  <!-- 3. Fragrance notes -->
+  <section class="band notes">
+    <div class="wrap">
+      <div class="fade">
+        <p class="cap" data-i="notesCap">โน้ตกลิ่น</p>
+        <h2 data-i="notesH">กลิ่นที่ค่อย ๆ เปลี่ยนไป</h2>
+        <p class="intro" data-i="notesP">เริ่มจากความสดชื่น ผ่านความหวานนุ่ม แล้วจบที่ความอบอุ่นของเนื้อไม้</p>
+      </div>
+      <div class="cards">
+        <article class="card fade">
+          <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M14 44C12 26 24 12 44 10c2 20-10 34-30 34z"/><path d="M14 44c8-10 16-20 26-30M24 33l-1-8M31 25l7 1"/></svg>
+          <p class="cap" data-i="top">Top · กลิ่นแรก</p>
+          <h3 data-i="n1">ชาขาว</h3>
+          <p data-i="n1d">สดชื่น เขียวเหมือนใบชาเพิ่งเด็ด</p>
+        </article>
+        <article class="card fade">
+          <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><g transform="translate(28 26)"><path d="M0-2c-5-6-4-13 0-14 4 1 5 8 0 14zM2 0c6-5 13-4 14 0-1 4-8 5-14 0zM0 2c5 6 4 13 0 14-4-1-5-8 0-14zM-2 0c-6 5-13 4-14 0 1-4 8-5 14 0z"/><circle r="2.4" fill="#C4501A" stroke="none"/></g><path d="M28 42v8M28 46c4-3 8-3 10-2"/></svg>
+          <p class="cap" data-i="heart">Heart · กลิ่นกลาง</p>
+          <h3 data-i="n2">ดอกหอมหมื่นลี้</h3>
+          <p data-i="n2d">หวานนุ่ม ๆ คล้ายแอปริคอตสุก</p>
+        </article>
+        <article class="card fade">
+          <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M28 50V12M28 18l-12 8M28 18l12 8M28 28l-15 9M28 28l15 9M28 38l-16 8M28 38l16 8"/><path d="M22 50h12"/></svg>
+          <p class="cap" data-i="base">Base · กลิ่นท้าย</p>
+          <h3 data-i="n3">ไม้ฮิโนกิ</h3>
+          <p data-i="n3d">เนื้อไม้แห้ง ๆ อุ่น ๆ</p>
+        </article>
+      </div>
+      <div class="flow" aria-hidden="true"><span data-i="fresh">สดชื่น</span><i></i><span data-i="warm">อบอุ่น</span></div>
+    </div>
+  </section>
+
+  <!-- 4. In the box -->
+  <section class="band box">
+    <div class="wrap">
+      <p class="cap fade" data-i="boxCap">ในกล่อง</p>
+      <h2 class="fade" data-i="boxH">ในกล่องมีอะไรบ้าง</h2>
+      <div class="boxgrid">
+        <div class="facts fade">
+          <div><strong>100<small> mL</small></strong><span data-i="glass">น้ำหอมในขวดแก้วสีอำพันรมควัน</span></div>
+          <div><strong>5</strong><span data-i="reeds">ก้านไม้สีดำ</span></div>
+        </div>
+        <div class="tip fade">
+          <p class="cap" data-i="tipCap">เคล็ดลับ</p>
+          <p data-i="tip">เริ่มจาก 2 ก้านถ้าชอบกลิ่นเบา ๆ แล้วค่อยเพิ่มก้านเมื่ออยากให้กลิ่นชัดขึ้น</p>
+          <div class="jars" aria-hidden="true">
+            <figure><svg viewBox="0 0 92 120"><path d="M44 58L36 4M48 58l8-54" stroke="#F7EEDF" stroke-width="2.2" stroke-linecap="round"/><rect x="38" y="54" width="16" height="12" rx="2" fill="#C9A66B"/><rect x="18" y="64" width="56" height="52" rx="10" fill="#8A4A22"/><rect x="18" y="64" width="56" height="52" rx="10" fill="url(#g)" opacity=".5"/></svg><figcaption data-i="light">2 ก้าน · เบา ๆ</figcaption></figure>
+            <figure><svg viewBox="0 0 92 120"><path d="M42 58L22 8M44 58L34 2M46 58V0M48 58l10-56M50 58l20-50" stroke="#F7EEDF" stroke-width="2.2" stroke-linecap="round"/><rect x="38" y="54" width="16" height="12" rx="2" fill="#C9A66B"/><rect x="18" y="64" width="56" height="52" rx="10" fill="#8A4A22"/><rect x="18" y="64" width="56" height="52" rx="10" fill="url(#g)" opacity=".5"/></svg><figcaption data-i="full">5 ก้าน · ชัดขึ้น</figcaption></figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Gift -->
+  <section class="band gift">
+    <div class="wrap giftgrid">
+      <figure class="giftimg fade">
+        <img src="images/gift-box.webp" width="580" height="1240" alt="Inner Life Dusk Tea gift box with an ink-wash mountain on its side" loading="lazy">
+        <figcaption class="preview" data-i="preview">ภาพตัวอย่างสินค้า</figcaption>
+      </figure>
+      <div class="fade">
+        <p class="cap" data-i="giftCap">ของขวัญ</p>
+        <h2 data-i="giftH">ของขวัญเล็ก ๆ ให้บ้านของใครสักคน</h2>
+        <p class="intro" data-i="giftP">กล่องสีน้ำตาลเข้ม ด้านข้างเป็นภาพภูเขาลายหมึก สวยตั้งแต่ยังไม่แกะ ให้ได้ทั้งตอนตรุษจีน วันขึ้นบ้านใหม่ หรือวันที่อยากบอกใครสักคนว่าขอบคุณ</p>
+        <div class="chips"><span data-i="g1">ตรุษจีน</span><span data-i="g2">ขึ้นบ้านใหม่</span><span data-i="g3">ขอบคุณ</span></div>
+        <a class="btn ghost" href="#waitlist" data-join="gift" data-i="giftCta">ลงชื่อรอ แล้วซื้อเป็นของขวัญ</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. FAQ -->
+  <section class="band faq">
+    <div class="wrap">
+      <h2 class="fade" data-i="faqH">คำถามที่พบบ่อย</h2>
+      <div class="qa">
+        <details><summary data-i="q1">ใช้ได้นานแค่ไหน?</summary><p data-i="a1">เราจะยืนยันระยะเวลาที่แน่นอนพร้อมล็อตแรก โดยทั่วไปขึ้นอยู่กับจำนวนก้านที่ใช้และขนาดห้อง</p></details>
+        <details><summary data-i="q2">ใช้อย่างไร?</summary><p data-i="a2">เปิดฝา ใส่ก้านไม้ลงในขวด รอให้ก้านดูดน้ำหอมสักพัก กลิ่นจะค่อย ๆ กระจายเอง ถ้าอยากให้กลิ่นชัดขึ้น ให้กลับด้านก้านเป็นครั้งคราว วางให้พ้นมือเด็กและสัตว์เลี้ยง และวางบนพื้นผิวที่ไม่กลัวน้ำหอมหยด</p></details>
+        <details><summary data-i="q3">จะเริ่มส่งเมื่อไหร่?</summary><p><span data-i="a3">ล็อตแรกคาดว่าจะพร้อมส่ง</span><span data-c="ship"></span> <span data-i="a3b">คนในลิสต์จะได้รับแจ้งก่อนเปิดขาย</span></p></details>
+        <details><summary data-i="q4">จะมีรีฟิลไหม?</summary><p data-i="a4">เราจะยืนยันพร้อมล็อตแรก ถ้ามีรีฟิล คนในลิสต์จะรู้ก่อนใคร</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Waitlist -->
+  <section class="band wait" id="waitlist">
+    <div class="wrap fade">
+      <svg class="sun" aria-hidden="true"><use href="#logo"/></svg>
+      <h2 data-i="waitH">ลงชื่อรอ Dusk Tea <span style="white-space:nowrap">ล็อตแรก</span></h2>
+      <div class="reward">
+        <strong data-c="discount"></strong>
+        <span data-i="r1">ส่วนลดสำหรับคนในลิสต์</span>
+        <em data-i="r2">+ ได้สิทธิ์ซื้อล็อตแรกก่อนใคร</em>
+      </div>
+      <a class="btn line" id="line-link" href="https://line.me/R/ti/p/@804xgexj" target="_blank" rel="noopener"><b>LINE</b><span data-i="lineBtn">เพิ่มเพื่อนใน LINE</span></a>
+      <p class="or" data-i="or">หรือฝากอีเมลไว้</p>
+      <form id="wl-form" novalidate>
+        <label for="wl-email" class="hp" data-i="emailLabel">อีเมล</label>
+        <input type="email" id="wl-email" name="email" required autocomplete="email" inputmode="email" placeholder="อีเมลของคุณ" data-ph="emailPh">
+        <input type="text" id="wl-company" name="company" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn" type="submit" id="wl-submit" data-i="submit">แจ้งฉันด้วย</button>
+      </form>
+      <p class="msg" id="wl-msg" role="status" aria-live="polite"></p>
+      <p class="fine" data-i="privacy">เราใช้ช่องทางติดต่อของคุณเพื่อแจ้งเมื่อ Dusk Tea พร้อมจำหน่ายเท่านั้น</p>
+    </div>
+  </section>
+</main>
+
+<svg class="mtn" aria-hidden="true"><use href="#mountains"/></svg>
+<footer>
+  <div class="wrap">
+    <svg aria-hidden="true"><use href="#logo"/></svg>
+    <span class="word">INNER LIFE</span>
+    <div class="social">
+      <a id="tiktok-link" href="#" target="_blank" rel="noopener">TikTok</a>
+      <a id="ig-link" href="#" target="_blank" rel="noopener">Instagram</a>
+    </div>
+    <p data-i="privacy">เราใช้ช่องทางติดต่อของคุณเพื่อแจ้งเมื่อ Dusk Tea พร้อมจำหน่ายเท่านั้น</p>
+    <p>© 2026 Inner Life</p>
+  </div>
+  <div id="page-end" aria-hidden="true"></div>
+</footer>
+
+<div class="dock" id="dock" aria-hidden="true">
+  <span class="p" data-c="price"></span>
+  <a class="btn" href="#waitlist" tabindex="-1" data-join="dock" data-i="cta">ลงชื่อรอรับล็อตแรก</a>
+</div>
+
+<script>
+{
+/* ============ EDIT THESE ============ */
+const CONFIG = {
+  price: "฿349",                       // or "฿299", or "from ฿299" (set priceFrom below)
+  priceFrom: false,                     // true shows "เริ่มต้น / From" before the price
+  discount: "15%",                      // waitlist reward
+  ship: { th: "ต้นปี 2570", en: "early 2027" },   // first batch timing
+  lineUrl: "https://line.me/R/ti/p/@804xgexj",    // LINE OA add-friend link
+  eventsUrl: "/api/event",              // analytics: served by server.js
+  formEndpoint: "/api/subscribe",       // waitlist emails: served by server.js
+  tiktok: "https://www.tiktok.com/@innerlife",    // placeholder
+  instagram: "https://www.instagram.com/innerlife" // placeholder
+};
+/* ==================================== */
+
+// Without server.js behind it (a file, or the Claude preview frame), the page runs in demo mode.
+const LIVE = /^https?:$/.test(location.protocol) && window.top === window;
+
+const EN = {
+  preview: "Product preview",
+  soon: "First batch · Coming soon",
+  tagline: "The first quiet moment home.",
+  kind: "Reed diffuser · 100 mL",
+  priceLabel: "Price",
+  cta: "Join the waitlist",
+  perk: "The waitlist gets <b>15% off</b> and first access.",
+  momentH: "Evening, at home.",
+  momentP: "Door closed, keys down, shoes off. The last light lingers on the wall while a soft tea scent slowly fills the room, and your small space feels as calm as a favourite boutique hotel.",
+  notesCap: "Fragrance notes",
+  notesH: "A scent that unfolds",
+  notesP: "It opens fresh, turns softly sweet, then settles into warm wood.",
+  top: "Top", heart: "Heart", base: "Base",
+  n1: "White tea", n1d: "Fresh and leafy",
+  n2: "Osmanthus", n2d: "A soft hint of ripe apricot",
+  n3: "Hinoki", n3d: "Dry, warm wood",
+  fresh: "Fresh", warm: "Warm",
+  boxCap: "In the box", boxH: "What's inside",
+  glass: "of fragrance in smoked amber glass",
+  reeds: "black reeds",
+  tipCap: "Tip",
+  tip: "Start with two reeds for a lighter scent. Add more for a fuller fragrance.",
+  light: "2 reeds · lighter", full: "5 reeds · fuller",
+  giftCap: "Gifting",
+  giftH: "A gift for someone's home",
+  giftP: "A deep brown box with an ink-wash mountain on the side, lovely before it's even opened. For Chinese New Year, a housewarming, or simply to say thank you.",
+  g1: "Chinese New Year", g2: "Housewarming", g3: "Thank you",
+  giftCta: "Join the waitlist to gift it",
+  faqH: "Questions",
+  q1: "How long does it last?",
+  a1: "We'll confirm with the first batch. It depends on how many reeds you use and the size of your room.",
+  q2: "How do I use it?",
+  a2: "Open the cap, place the reeds in the bottle and give them a little time to soak up the fragrance. For a stronger scent, flip the reeds now and then. Keep away from children and pets, and stand it on a surface that won't mind a drip.",
+  q3: "When will it ship?",
+  a3: "First batch expected ", a3b: "Everyone on the waitlist hears before sales open.",
+  q4: "Will there be refills?",
+  a4: "We'll confirm with the first batch. If refills happen, the waitlist will know first.",
+  waitH: "Join the Dusk Tea waitlist",
+  r1: "off for the waitlist",
+  r2: "+ first access to the first batch",
+  lineBtn: "Add us on LINE",
+  or: "or leave your email",
+  emailLabel: "Email",
+  emailPh: "Your email",
+  submit: "Notify me",
+  privacy: "We only use your contact to tell you when Dusk Tea is available.",
+  ok: "Thank you. You're on the list, and we'll write as soon as Dusk Tea is ready.",
+  err: "That didn't go through. Please try again, or add us on LINE.",
+  bad: "Please check your email address.",
+  from: "From "
+};
+const THX = {
+  ok: "ขอบคุณค่ะ คุณอยู่ในลิสต์แล้ว เราจะแจ้งทันทีที่ Dusk Tea พร้อม",
+  err: "ส่งไม่สำเร็จ ลองอีกครั้ง หรือเพิ่มเพื่อนใน LINE แทนได้ค่ะ",
+  bad: "กรุณาตรวจอีเมลอีกครั้ง",
+  from: "เริ่มต้น "
+};
+
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+document.documentElement.classList.add("js");
+
+// Thai text lives in the HTML; cache it so the toggle can switch back.
+const TH = { ...THX };
+$$("[data-i]").forEach(el => { TH[el.dataset.i] ??= el.innerHTML; });
+$$("[data-ph]").forEach(el => { TH[el.dataset.ph] ??= el.placeholder; });
+const DICT = { th: TH, en: EN };
+let lang = "th";
+
+/* ---------- Analytics ---------- */
+const store = (k, make) => {
+  try { let v = localStorage.getItem(k); if (!v) { v = make(); localStorage.setItem(k, v); } return v; }
+  catch (e) { return make(); }
+};
+const rid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
+const visitor = store("il-vid", rid);           // anonymous, random; no personal data
+const view = rid();                              // one id per page load
+const qs = new URLSearchParams(location.search);
+const source = (() => {
+  const u = qs.get("utm_source");
+  if (u) return u.toLowerCase().slice(0, 40);
+  if (qs.has("ttclid")) return "tiktok";
+  try {
+    const h = new URL(document.referrer).hostname.replace(/^www\./, "");
+    if (!h || h === location.hostname) return "direct";
+    if (/tiktok/.test(h)) return "tiktok";
+    if (/instagram/.test(h)) return "instagram";
+    if (/facebook|fb\./.test(h)) return "facebook";
+    if (/line\.me|line\.naver/.test(h)) return "line";
+    if (/google\./.test(h)) return "google";
+    return h.slice(0, 40);
+  } catch (e) { return "direct"; }
+})();
+function send(type, extra = {}) {
+  const body = JSON.stringify({ type, visitor, view, source, campaign: qs.get("utm_campaign") || "", lang, ...extra });
+  if (!LIVE) { console.info("[demo analytics]", type, extra); return; }
+  try {
+    if (!(navigator.sendBeacon && navigator.sendBeacon(CONFIG.eventsUrl, new Blob([body], { type: "application/json" }))))
+      fetch(CONFIG.eventsUrl, { method: "POST", body, headers: { "Content-Type": "application/json" }, keepalive: true }).catch(() => {});
+  } catch (e) {}
+}
+
+function setLang(l) {
+  lang = l;
+  const d = DICT[l];
+  document.documentElement.lang = l;
+  $$("[data-i]").forEach(el => { const v = d[el.dataset.i]; if (v != null) el.innerHTML = v; });
+  $$("[data-ph]").forEach(el => { el.placeholder = d[el.dataset.ph]; });
+  $$("[data-c=price]").forEach(el => { el.textContent = (CONFIG.priceFrom ? d.from : "") + CONFIG.price; });
+  $$("[data-c=ship]").forEach(el => { el.textContent = CONFIG.ship[l] + (l === "en" ? "." : ""); });
+  $$("[data-c=discount]").forEach(el => { el.textContent = CONFIG.discount; });
+  $$(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
+  const msg = $("#wl-msg");
+  if (msg.dataset.k) msg.textContent = d[msg.dataset.k];
+  try { localStorage.setItem("il-lang", l); } catch (e) {}
+}
+
+$$(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+let saved = null;
+try { saved = localStorage.getItem("il-lang"); } catch (e) {}
+const urlLang = qs.get("lang");
+setLang(urlLang === "en" || urlLang === "th" ? urlLang : saved === "en" ? "en" : "th");
+
+send("view");
+
+$("#line-link").href = CONFIG.lineUrl;
+$("#tiktok-link").href = CONFIG.tiktok;
+$("#ig-link").href = CONFIG.instagram;
+$$("[data-join]").forEach(a => a.addEventListener("click", () => send("join", { where: a.dataset.join })));
+$("#line-link").addEventListener("click", () => send("line"));
+
+// Reaching the bottom of the page by the visitor's own scrolling (not by a button jump).
+let how = "hand";
+$$('a[href^="#"]').forEach(a => a.addEventListener("click", () => { how = "jump"; }));
+for (const ev of ["wheel", "touchmove", "keydown"]) addEventListener(ev, () => { how = "hand"; }, { passive: true });
+if ("IntersectionObserver" in window) {
+  const endObs = new IntersectionObserver(([en]) => {
+    if (en.isIntersecting && how === "hand") { send("bottom"); endObs.disconnect(); }
+  });
+  endObs.observe($("#page-end"));
+}
+
+// Waitlist form
+const form = $("#wl-form"), email = $("#wl-email"), msg = $("#wl-msg"), btn = $("#wl-submit");
+const say = (k, cls) => { msg.dataset.k = k; msg.textContent = DICT[lang][k]; msg.className = "msg " + cls; };
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  if ($("#wl-company").value) return;              // honeypot
+  if (!email.checkValidity() || !email.value.trim()) { say("bad", "err"); email.focus(); return; }
+  btn.disabled = true;
+  try {
+    if (LIVE) {
+      const r = await fetch(CONFIG.formEndpoint, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: email.value.trim(), lang, visitor, source, campaign: qs.get("utm_campaign") || "" })
+      });
+      if (!r.ok) throw new Error(r.status);
+    }
+    send("signup");
+    say("ok", "ok");
+    form.reset();
+    $(".wait").classList.add("done");
+  } catch (err) {
+    say("err", "err");
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+// Fade-in on scroll (off for reduced motion)
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const fades = $$(".fade");
+if (reduce || !("IntersectionObserver" in window)) {
+  fades.forEach(el => el.classList.add("in"));
+} else {
+  const fadeObs = new IntersectionObserver(es => es.forEach(en => {
+    if (en.isIntersecting) { en.target.classList.add("in"); fadeObs.unobserve(en.target); }
+  }), { rootMargin: "0px 0px -8% 0px" });
+  fades.forEach(el => fadeObs.observe(el));
+}
+
+// Sticky phone CTA: shows after the hero, hides at the waitlist
+const dock = $("#dock");
+if ("IntersectionObserver" in window) {
+  let pastHero = false, atWait = false;
+  const upd = () => dock.classList.toggle("on", pastHero && !atWait);
+  const heroObs = new IntersectionObserver(([en]) => { pastHero = !en.isIntersecting && en.boundingClientRect.top < 0; upd(); });
+  heroObs.observe($(".buy"));
+  const waitObs = new IntersectionObserver(([en]) => { atWait = en.isIntersecting; upd(); });
+  waitObs.observe($(".wait"));
+}
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

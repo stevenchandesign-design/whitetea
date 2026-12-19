@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Inner Life admin</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--cocoa:#3B2A22;--terra:#C4501A;--cream:#F7EEDF;--paper:#FBF5EA;--line:#E3D3BC;--muted:#6E5A4D}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:var(--cream);color:var(--cocoa);font:16px/1.7 "Inter",system-ui,sans-serif}
+main{width:100%;max-width:380px;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:32px 28px;box-shadow:0 20px 50px -30px rgba(59,42,34,.5)}
+.brand{display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:22px}
+.brand svg{width:40px;height:40px}
+.word{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;letter-spacing:.3em;font-size:18px}
+h1{margin:0 0 18px;font-size:20px;font-weight:600;text-align:center}
+label{display:block;font-size:14px;font-weight:500;margin:14px 0 6px}
+input{width:100%;min-height:48px;padding:0 16px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-size:16px;color:var(--cocoa)}
+input:focus{outline:none;border-color:var(--terra)}
+button{width:100%;min-height:50px;margin-top:22px;border:0;border-radius:999px;background:var(--terra);color:#FFF8EF;font:inherit;font-weight:600;cursor:pointer}
+button:hover{background:#A9410F}
+:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
+.err{display:none;margin:0 0 4px;padding:10px 14px;border-radius:12px;background:#FBE3D8;color:#8A2F0A;font-size:14px}
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">
+    <svg viewBox="790 28 416 412" aria-hidden="true"><path d="M814 435V230a184 184 0 0 1 368 0v205M871 435V255a127 127 0 0 1 254 0v180" fill="none" stroke="currentColor" stroke-width="13"/><circle cx="998" cy="270" r="56" fill="#C4501A"/></svg>
+    <span class="word">INNER LIFE</span>
+  </div>
+  <h1>Admin sign in</h1>
+  <p class="err" id="err" role="alert"></p>
+  <form method="post" action="/admin/login">
+    <label for="user">Username</label>
+    <input id="user" name="user" autocomplete="username" required autofocus>
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" required>
+    <button type="submit">Sign in</button>
+  </form>
+</main>
+<script>
+{
+  const e = new URLSearchParams(location.search).get("e");
+  const box = document.getElementById("err");
+  if (e) {
+    box.textContent = e === "locked"
+      ? "Too many attempts. Please wait about 15 minutes and try again."
+      : "Wrong username or password.";
+    box.style.display = "block";
+  }
+}
+</script>
+</body>
+</html>
