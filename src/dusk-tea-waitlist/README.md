@@ -40,9 +40,28 @@ them once it is committed. Empty both files to start counting from zero.
 
 ## Hosting
 
-Needs a host that runs Node.js 18+ and keeps files on disk, e.g. a small VPS,
-Railway or Render (with a persistent disk), or Fly.io (with a volume).
-Static hosts such as Netlify, Vercel or GitHub Pages can't run it.
+### Vercel
+
+The repo root has `vercel.json` and `api/index.js`: Vercel sends every request to one
+function that runs the same code as `server.js`. Vercel's disk is read-only, so the
+counts and emails are kept in Upstash Redis instead of `data/`.
+
+1. In the Vercel project: **Storage → Create / Connect → Upstash (Redis)**, free plan,
+   connected to this project. This adds `KV_REST_API_URL` and `KV_REST_API_TOKEN`.
+2. **Settings → Environment Variables**, add:
+   - `ADMIN_USER`: the admin username
+   - `ADMIN_PASSWORD`: at least 8 characters
+   - `SESSION_SECRET`: any long random string
+3. **Settings → General**: Root Directory must be empty (the repo root), Framework Preset "Other".
+4. Redeploy.
+
+Without step 1 the page still shows, but nothing is counted and the dashboard says
+storage isn't connected. Without step 2 the admin sign-in says it isn't set up.
+
+### Any other Node host
+
+A small VPS, Railway, Render (with a persistent disk) or Fly.io (with a volume):
+run `node server.js`. Data goes to `data/` unless the Upstash variables are set.
 Put it behind HTTPS (most hosts do this for you); the login cookie is then marked Secure.
 
 ## Edit the page

@@ -49,6 +49,8 @@ button:hover{background:#A9410F}
   if (e) {
     box.textContent = e === "locked"
       ? "Too many attempts. Please wait about 15 minutes and try again."
+      : e === "setup"
+      ? "Sign-in isn't set up yet: add ADMIN_PASSWORD and SESSION_SECRET to the server's environment variables."
       : "Wrong username or password.";
     box.style.display = "block";
   }
