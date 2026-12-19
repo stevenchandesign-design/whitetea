@@ -34,7 +34,9 @@ so each campaign shows up separately.
 ## Data
 
 Stored as plain lines of JSON in `data/events.jsonl` and `data/signups.jsonl`.
-Back up the `data/` folder. Delete both files to start counting from zero.
+The `data/` folder is tracked in git, so a commit saves a copy of the numbers.
+`signups.jsonl` holds visitors' email addresses: anyone who can read the repo can read
+them once it is committed. Empty both files to start counting from zero.
 
 ## Hosting
 
