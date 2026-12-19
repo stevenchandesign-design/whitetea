@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dusk Tea waitlist stats</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--cocoa:#3B2A22;--terra:#C4501A;--cream:#F7EEDF;--paper:#FBF5EA;--amber:#E9C9A0;--line:#E3D3BC;--muted:#6E5A4D;--green:#06C755}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cream);color:var(--cocoa);font:15px/1.65 "Inter",system-ui,sans-serif;overflow-x:clip}
+:focus-visible{outline:2px solid var(--terra);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1160px;margin:0 auto;padding-inline:max(16px,3vw)}
+header{background:var(--cocoa);color:var(--cream)}
+header .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;min-height:64px;padding-block:10px}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto}
+.brand svg{width:26px;height:26px;color:var(--cream)}
+.word{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;letter-spacing:.28em;font-size:16px}
+.brand small{color:var(--amber);font-size:13px;margin-left:6px}
+.seg{display:flex;background:rgba(247,238,223,.1);border-radius:999px;padding:3px}
+.seg button{min-height:38px;padding:0 14px;border:0;border-radius:999px;background:none;color:var(--cream);font:inherit;font-size:14px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--cream);color:var(--cocoa);font-weight:600}
+.out{min-height:38px;padding:0 14px;border:1px solid rgba(233,201,160,.45);border-radius:999px;background:none;color:var(--cream);font:inherit;font-size:14px;cursor:pointer}
+main{padding-block:24px 60px}
+.meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin-bottom:14px}
+h1{font-weight:600;font-size:clamp(24px,3.6vw,34px);line-height:1.35;margin:0 0 6px}
+h2{font-size:17px;font-weight:600;margin:0 0 14px}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+@media(min-width:900px){.kpis{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.kpi{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.kpi p{margin:0;font-size:13px;color:var(--muted);line-height:1.5}
+.kpi b{display:block;font-weight:600;font-size:36px;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.02em;margin:6px 0 2px}
+.kpi em{font-style:normal;font-size:13px;color:var(--terra);font-weight:600}
+.kpi.key{background:var(--cocoa);color:var(--cream);border-color:var(--cocoa)}
+.kpi.key p{color:var(--amber)}
+.kpi.key em{color:var(--amber)}
+.grid{display:grid;gap:16px;margin-top:16px}
+@media(min-width:900px){.grid{grid-template-columns:1.2fr 1fr}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px}
+.funnel{display:grid;gap:12px}
+.fr{display:grid;grid-template-columns:minmax(0,9em) 1fr auto;gap:12px;align-items:center;font-size:14px}
+.bar{height:26px;background:#EFE2CF;border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--cocoa);border-radius:8px;min-width:2px}
+.fr:nth-child(2) .bar i{background:#8A5A3C}
+.fr:nth-child(3) .bar i,.fr:nth-child(5) .bar i{background:var(--terra)}
+.fr:nth-child(4) .bar i{background:var(--green)}
+.fr span:last-child{font-variant-numeric:tabular-nums;min-width:6.5em;text-align:right;color:var(--muted)}
+.fr span:last-child b{color:var(--cocoa)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{font-size:12px;font-weight:600;color:var(--muted)}
+th:first-child,td:first-child{text-align:left}
+tr:last-child td{border-bottom:0}
+td.vb{width:30%;min-width:90px}
+td.vb div{height:10px;background:var(--amber);border-radius:5px}
+.split{display:flex;gap:10px;flex-wrap:wrap}
+.split div{flex:1 1 120px;background:#F3E6D3;border-radius:12px;padding:10px 14px}
+.split b{display:block;font-size:22px;font-weight:600}
+.split span{font-size:13px;color:var(--muted)}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.hd h2{margin:0}
+.dl{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;background:var(--terra);color:#FFF8EF;text-decoration:none;font-weight:600;font-size:14px}
+.empty{color:var(--muted);font-size:14px;padding:10px 0}
+.note{margin-top:18px;font-size:13px;color:var(--muted);max-width:60em}
+.err{display:none;padding:12px 16px;border-radius:12px;background:#FBE3D8;color:#8A2F0A;margin-bottom:14px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <svg viewBox="790 28 416 412" aria-hidden="true"><path d="M814 435V230a184 184 0 0 1 368 0v205M871 435V255a127 127 0 0 1 254 0v180" fill="none" stroke="currentColor" stroke-width="13"/><circle cx="998" cy="270" r="56" fill="#C4501A"/></svg>
+      <span class="word">INNER LIFE</span><small>Admin</small>
+    </div>
+    <div class="seg" role="group" aria-label="Date range">
+      <button type="button" id="r-1" data-days="1">Today</button>
+      <button type="button" id="r-7" data-days="7" aria-pressed="true">7 days</button>
+      <button type="button" id="r-30" data-days="30">30 days</button>
+      <button type="button" id="r-all" data-days="all">All time</button>
+    </div>
+    <form method="post" action="/admin/logout"><button class="out" type="submit">Sign out</button></form>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="err" id="err" role="alert"></p>
+  <h1 id="headline">Dusk Tea waitlist</h1>
+  <div class="meta"><span id="range"></span><span id="updated"></span></div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="grid">
+    <section class="card">
+      <h2>How far visitors get</h2>
+      <div class="funnel" id="funnel"></div>
+    </section>
+    <section class="card">
+      <h2>Which "Join the waitlist" button</h2>
+      <div class="split" id="where"></div>
+      <h2 style="margin-top:20px">Device</h2>
+      <div class="split" id="devices"></div>
+    </section>
+  </div>
+
+  <section class="card" style="margin-top:16px">
+    <h2>By day</h2>
+    <div class="scroll"><table id="daily"></table></div>
+  </section>
+
+  <section class="card" style="margin-top:16px">
+    <h2>Where visitors came from</h2>
+    <div class="scroll"><table id="sources"></table></div>
+  </section>
+
+  <section class="card" style="margin-top:16px">
+    <div class="hd"><h2 id="su-title">Email sign-ups</h2><a class="dl" href="/admin/signups.csv">Download CSV</a></div>
+    <div class="scroll"><table id="signups"></table></div>
+  </section>
+
+  <p class="note">Visitors are counted per browser, using an anonymous ID. "Scrolled to the bottom" counts page views where the visitor scrolled to the end of the page themselves; jumping there with a button doesn't count. Bots are left out. Dates are Thailand time. This page refreshes every minute.</p>
+</main>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const n = v => Number(v || 0).toLocaleString("en-US");
+const people = v => `${n(v)} ${v === 1 ? "person" : "people"}`;
+const pct = (a, b) => b ? Math.round(a / b * 1000) / 10 + "%" : "–";
+let days = "7";
+try { days = localStorage.getItem("il-admin-days") || "7"; } catch (e) {}
+
+async function load() {
+  try {
+    const r = await fetch("/admin/api/stats?days=" + days, { cache: "no-store" });
+    if (r.status === 401) { location.href = "/admin"; return; }
+    if (!r.ok) throw new Error(r.status);
+    draw(await r.json());
+    $("#err").style.display = "none";
+  } catch (e) {
+    $("#err").textContent = "Couldn't load the numbers. Check that the server is running.";
+    $("#err").style.display = "block";
+  }
+}
+
+function draw(s) {
+  const t = s.totals;
+  document.querySelectorAll(".seg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.days === days));
+  $("#range").textContent = s.from === s.to ? s.to : `${s.from} → ${s.to}`;
+  $("#updated").textContent = "Updated " + new Date().toLocaleTimeString("en-GB");
+  $("#headline").textContent = t.visitors
+    ? `${pct(t.joinVisitors, t.visitors)} of ${n(t.visitors)} visitors tapped Join the waitlist`
+    : "Dusk Tea waitlist: no visitors yet";
+
+  const kpis = [
+    ["Visitors", t.visitors, `${n(t.views)} page views`, true],
+    ["Scrolled to the bottom", t.bottom, `${pct(t.bottom, t.views)} of page views`],
+    ["Join the waitlist taps", t.joinClicks, `${people(t.joinVisitors)} · ${pct(t.joinVisitors, t.visitors)}`],
+    ["Add on LINE taps", t.lineClicks, `${people(t.lineVisitors)} · ${pct(t.lineVisitors, t.visitors)}`],
+    ["Email sign-ups", t.signups, `${pct(t.signups, t.visitors)} of visitors`]
+  ];
+  $("#kpis").innerHTML = kpis.map(([l, v, sub, key]) =>
+    `<div class="kpi${key ? " key" : ""}"><p>${l}</p><b>${n(v)}</b><em>${sub}</em></div>`).join("");
+
+  const base = Math.max(t.visitors, 1);
+  const steps = [
+    ["Visitors", t.visitors],
+    ["Scrolled to bottom", t.bottom],
+    ["Tapped Join", t.joinVisitors],
+    ["Tapped LINE", t.lineVisitors],
+    ["Left an email", t.signups]
+  ];
+  $("#funnel").innerHTML = steps.map(([l, v]) =>
+    `<div class="fr"><span>${l}</span><div class="bar"><i style="width:${Math.min(100, v / base * 100)}%"></i></div><span><b>${n(v)}</b> · ${pct(v, t.visitors)}</span></div>`).join("");
+
+  const w = s.joinWhere;
+  $("#where").innerHTML = [["Top of page", w.hero], ["Sticky phone bar", w.dock], ["Gift section", w.gift]]
+    .map(([l, v]) => `<div><b>${n(v)}</b><span>${l}</span></div>`).join("");
+  $("#devices").innerHTML = [["Phone", s.devices.mobile], ["Computer", s.devices.desktop]]
+    .map(([l, v]) => `<div><b>${n(v)}</b><span>${l} · ${pct(v, s.devices.mobile + s.devices.desktop)}</span></div>`).join("");
+
+  const maxV = Math.max(1, ...s.daily.map(d => d.visitors));
+  $("#daily").innerHTML = `<thead><tr><th>Date</th><th>Visitors</th><th></th><th>Bottom</th><th>Join</th><th>LINE</th><th>Email</th></tr></thead><tbody>` +
+    s.daily.slice().reverse().map(d => `<tr><td>${esc(d.day)}</td><td>${n(d.visitors)}</td><td class="vb"><div style="width:${d.visitors / maxV * 100}%"></div></td><td>${n(d.bottom)}</td><td>${n(d.join)}</td><td>${n(d.line)}</td><td>${n(d.signups)}</td></tr>`).join("") + "</tbody>";
+
+  $("#sources").innerHTML = s.sources.length
+    ? `<thead><tr><th>Source</th><th>Visitors</th><th>Join</th><th>LINE</th><th>Email</th><th>Join %</th></tr></thead><tbody>` +
+      s.sources.map(r => `<tr><td>${esc(r.source)}</td><td>${n(r.visitors)}</td><td>${n(r.join)}</td><td>${n(r.line)}</td><td>${n(r.signups)}</td><td>${pct(r.join, r.visitors)}</td></tr>`).join("") + "</tbody>"
+    : `<tbody><tr><td class="empty">No visitors yet</td></tr></tbody>`;
+
+  $("#su-title").textContent = `Email sign-ups (${n(t.signups)})`;
+  $("#signups").innerHTML = s.recent.length
+    ? `<thead><tr><th>Time</th><th style="text-align:left">Email</th><th>Language</th><th>Source</th></tr></thead><tbody>` +
+      s.recent.map(r => `<tr><td>${esc(new Date(r.ts).toLocaleString("en-GB", { timeZone: "Asia/Bangkok" }))}</td><td style="text-align:left">${esc(r.email)}</td><td>${esc(r.lang)}</td><td>${esc(r.source)}</td></tr>`).join("") + "</tbody>"
+    : `<tbody><tr><td class="empty">No sign-ups in this period</td></tr></tbody>`;
+}
+
+document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => {
+  days = b.dataset.days;
+  try { localStorage.setItem("il-admin-days", days); } catch (e) {}
+  load();
+}));
+load();
+const timer = setInterval(load, 60_000);
+}
+</script>
+</body>
+</html>
