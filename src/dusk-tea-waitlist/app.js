@@ -91,7 +91,7 @@ function sameText(a, b) {
 /* ---------- stats ---------- */
 async function stats(days) {
   const s = getStore();
-  const [all, signups] = await Promise.all([s.listEvents(), s.listSignups()]);
+  const [all, signups, saved] = await Promise.all([s.listEvents(), s.listSignups(), s.listLinks()]);
   let from = "0000-00-00";
   if (days > 0) from = dayOf.format(new Date(Date.now() - (days - 1) * 86400000));
   const ev = all.filter(e => e.day >= from);
@@ -131,12 +131,28 @@ async function stats(days) {
   for (const x of su) row(x.source || "direct").signups++;
   const sources = [...srcMap.values()].map(r => ({ ...r, visitors: r.visitors.size })).sort((a, b) => b.visitors - a.visitors);
 
+  // One row per campaign link: links saved in the admin panel, plus any other
+  // utm_campaign that visitors arrived with.
+  const linkMap = new Map();
+  const linkRow = x => {
+    const src = x.source || "direct", campaign = String(x.campaign).toLowerCase(), k = src + "|" + campaign;
+    if (!linkMap.has(k)) linkMap.set(k, { source: src, campaign, saved: false, created: "", visitors: new Set(), join: 0, line: 0, signups: 0 });
+    return linkMap.get(k);
+  };
+  for (const l of saved) Object.assign(linkRow(l), { saved: true, created: l.ts });
+  for (const e of views) if (e.campaign) linkRow(e).visitors.add(e.visitor);
+  for (const e of joins) if (e.campaign) linkRow(e).join++;
+  for (const e of lines) if (e.campaign) linkRow(e).line++;
+  for (const x of su) if (x.campaign) linkRow(x).signups++;
+  const links = [...linkMap.values()].map(r => ({ ...r, visitors: r.visitors.size }))
+    .sort((a, b) => b.created.localeCompare(a.created) || b.visitors - a.visitors);
+
   const devices = { mobile: 0, desktop: 0 };
   const seen = new Set();
   for (const e of views) if (!seen.has(e.visitor)) { seen.add(e.visitor); devices[e.device === "mobile" ? "mobile" : "desktop"]++; }
 
   const recent = su.slice(-200).reverse().map(x => ({ ts: x.ts, email: x.email, lang: x.lang, source: x.source }));
-  return { range: days > 0 ? `${days}d` : "all", from: first, to: today(), totals, joinWhere, daily, sources, devices, recent, storage: s.kind };
+  return { range: days > 0 ? `${days}d` : "all", from: first, to: today(), totals, joinWhere, daily, sources, links, devices, recent, storage: s.kind };
 }
 
 /* ---------- static files ---------- */
@@ -225,6 +241,15 @@ async function route(req, res) {
     if (p === "/admin/api/stats") {
       const d = url.searchParams.get("days");
       return json(res, 200, await stats(d === "all" ? 0 : Math.min(365, Math.max(1, Number(d) || 7))));
+    }
+    if (p === "/admin/api/links" && (req.method === "POST" || req.method === "DELETE")) {
+      let b;
+      try { b = JSON.parse(await readBody(req, 1024)); } catch (e) { return json(res, 400, { ok: false }); }
+      const link = { ts: new Date().toISOString(), source: String(b?.source || ""), campaign: String(b?.campaign || "") };
+      if (req.method === "DELETE") { await getStore().removeLink(link); return json(res, 200, { ok: true }); }
+      if (!/^[a-z0-9._-]{1,40}$/.test(link.source) || !/^[a-z0-9._-]{1,60}$/.test(link.campaign)) return json(res, 400, { ok: false });
+      await getStore().addLink(link);
+      return json(res, 200, { ok: true });
     }
     if (p === "/admin/signups.csv") {
       const esc = v => `"${String(v ?? "").replace(/"/g, '""')}"`;

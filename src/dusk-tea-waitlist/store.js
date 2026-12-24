@@ -7,7 +7,8 @@
 const fs = require("node:fs");
 const path = require("node:path");
 
-const EV_KEY = "il:events", SU_KEY = "il:signups", EMAILS_KEY = "il:emails";
+const EV_KEY = "il:events", SU_KEY = "il:signups", EMAILS_KEY = "il:emails", LINKS_KEY = "il:links";
+const linkId = l => l.source + "|" + l.campaign;
 
 function redisStore(url, token) {
   const base = url.replace(/\/+$/, "");
@@ -31,13 +32,16 @@ function redisStore(url, token) {
       return !!added;
     },
     listEvents: async () => parse(await cmd(["LRANGE", EV_KEY, "0", "-1"])),
-    listSignups: async () => parse(await cmd(["LRANGE", SU_KEY, "0", "-1"]))
+    listSignups: async () => parse(await cmd(["LRANGE", SU_KEY, "0", "-1"])),
+    addLink: l => cmd(["HSETNX", LINKS_KEY, linkId(l), JSON.stringify(l)]),
+    removeLink: l => cmd(["HDEL", LINKS_KEY, linkId(l)]),
+    listLinks: async () => parse(await cmd(["HVALS", LINKS_KEY]))
   };
 }
 
 function fileStore(dir) {
   fs.mkdirSync(dir, { recursive: true });
-  const EVENTS = path.join(dir, "events.jsonl"), SIGNUPS = path.join(dir, "signups.jsonl");
+  const EVENTS = path.join(dir, "events.jsonl"), SIGNUPS = path.join(dir, "signups.jsonl"), LINKS = path.join(dir, "links.jsonl");
   const read = file => {
     if (!fs.existsSync(file)) return [];
     const out = [];
@@ -58,13 +62,20 @@ function fileStore(dir) {
       return true;
     },
     listEvents: async () => read(EVENTS),
-    listSignups: async () => read(SIGNUPS)
+    listSignups: async () => read(SIGNUPS),
+    async addLink(l) {
+      if (!read(LINKS).some(x => linkId(x) === linkId(l))) fs.appendFileSync(LINKS, JSON.stringify(l) + "\n");
+    },
+    async removeLink(l) {
+      fs.writeFileSync(LINKS, read(LINKS).filter(x => linkId(x) !== linkId(l)).map(x => JSON.stringify(x) + "\n").join(""));
+    },
+    listLinks: async () => read(LINKS)
   };
 }
 
 function missingStore() {
   const fail = async () => { throw new Error("No storage: connect Upstash Redis to this Vercel project."); };
-  return { kind: "none", addEvent: fail, addSignup: fail, listEvents: fail, listSignups: fail };
+  return { kind: "none", addEvent: fail, addSignup: fail, listEvents: fail, listSignups: fail, addLink: fail, removeLink: fail, listLinks: fail };
 }
 
 function createStore(dataDir) {

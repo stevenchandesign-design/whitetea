@@ -28,12 +28,15 @@ Also: a daily table, where visitors came from (TikTok, Instagram, `utm_source`, 
 phone vs computer, and the email list with a CSV download. Bots are ignored.
 Dates are Thailand time.
 
-Tip: put `?utm_source=tiktok&utm_campaign=<name>` on the link in your TikTok bio or ads,
-so each campaign shows up separately.
+### Campaign links
+
+In the admin panel, **Campaign links** makes a link per post or ad
+(`?utm_source=tiktok&utm_campaign=<name>`), copies it and keeps it in a list with its own
+visitors, Join, LINE and email counts. Links typed by hand in the same format are counted too.
 
 ## Data
 
-Stored as plain lines of JSON in `data/events.jsonl` and `data/signups.jsonl`.
+Stored as plain lines of JSON in `data/events.jsonl`, `data/signups.jsonl` and `data/links.jsonl`.
 The `data/` folder is tracked in git, so a commit saves a copy of the numbers.
 `signups.jsonl` holds visitors' email addresses: anyone who can read the repo can read
 them once it is committed. Empty both files to start counting from zero.
@@ -46,8 +49,9 @@ The repo root has `vercel.json` and `api/index.js`: Vercel sends every request t
 function that runs the same code as `server.js`. Vercel's disk is read-only, so the
 counts and emails are kept in Upstash Redis instead of `data/`.
 
-1. In the Vercel project: **Storage → Create / Connect → Upstash (Redis)**, free plan,
-   connected to this project. This adds `KV_REST_API_URL` and `KV_REST_API_TOKEN`.
+1. In the Vercel project: **Storage → Create / Connect → Upstash (Redis)**, 
+   connected to this project. The free plan allows one database per account; an existing
+   one can be shared (keys here start with `il:`). This adds `KV_REST_API_URL` and `KV_REST_API_TOKEN`.
 2. **Settings → Environment Variables**, add:
    - `ADMIN_USER`: the admin username
    - `ADMIN_PASSWORD`: at least 8 characters
